@@ -36,3 +36,12 @@ def predict(payload: PredictionRequest) -> PredictionResponse:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:  # pragma: no cover - defensive error handling
         raise HTTPException(status_code=500, detail=f"Prediction failed: {exc}") from exc
+
+@app.get("/")
+def root():
+    return {
+        "message": "Industrial Time-Series Anomaly Detection API is running",
+        "docs": "/docs",
+        "health": "/health",
+        "predict": "/predict"
+    }
